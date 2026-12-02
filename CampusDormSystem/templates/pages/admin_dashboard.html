@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宿管后勤决策与宿舍大盘综合控制台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-admin navbar-dark shadow-sm mb-4">
+        <div class="container-fluid px-5">
+            <a class="navbar-brand fw-bold" href="#">📊 智慧校园宿舍管理及报修分析系统 — 后台综合中心</a>
+            <div class="d-flex align-items-center">
+                <span class="text-white small me-4">当前身份：宿管中心高级管理员</span>
+                <button onclick="handleAdminLogout()"
+                    class="btn btn-sm btn-danger fw-bold border-0 shadow-sm px-3 py-2">安全退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-5">
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="kpi-card bg-primary-gradient text-white">
+                    <h5>🏢 总楼宇数</h5>
+                    <h2 id="kpiBuildings">-- 栋</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="kpi-card bg-success-gradient text-white">
+                    <h5>📊 宿舍入住率</h5>
+                    <h2 id="kpiCheckIn">-- %</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="kpi-card bg-warning-gradient text-white">
+                    <h5>⏳ 待处理工单</h5>
+                    <h2 id="kpiPendingTasks">-- 单</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="kpi-card bg-dark text-white">
+                    <h5>🔧 设施完好率</h5>
+                    <h2 id="kpiFacilityRate">-- %</h2>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="admin-main-layout">
+
+            <div class="admin-left-sidebar">
+                <div class="sidebar-title">⚡ 统一控制台</div>
+                <div class="d-flex flex-column gap-2">
+                    <button id="menu-repair-flow" class="menu-item active">
+                        <i class="bi bi-tools"></i> 报修流转
+                    </button>
+                    <button id="menu-dorm-manage" class="menu-item">
+                        <i class="bi bi-house-door"></i> 宿舍管理
+                    </button>
+                    <button id="menu-asset-warning" class="menu-item">
+                        <i class="bi bi-exclamation-triangle"></i> 资产预警
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-right-content-wrapper" id="adminRightScrollContent">
+
+                <div id="pane-repair-content" class="w-100" style="display: block;">
+                    <div class="table-container shadow-sm bg-white border rounded p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-dark m-0">⏳ 待处理后勤工单流水大盘</h5>
+                            <span class="badge bg-light text-dark border">数据联动实时同步</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle m-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>工单单号</th>
+                                        <th>报修位置</th>
+                                        <th>故障品类</th>
+                                        <th>当前状态</th>
+                                        <th>提报学生</th>
+                                        <th class="text-center">策略中心</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminTable">
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">⚙️ 正在安全连接系统底座...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pane-dorm-content" class="w-100" style="display: none;">
+                    <div class="pane-layout-dorm">
+
+                        <ul class="nav nav-pills mb-4 bg-white p-2 rounded shadow-sm d-inline-flex border"
+                            style="min-width: 320px;">
+                            <li class="nav-item">
+                                <a id="subtab-matrix" class="nav-link active fw-bold" href="#">📊 实时状态矩阵</a>
+                            </li>
+                            <li class="nav-item">
+                                <a id="subtab-member" class="nav-link fw-bold" href="#">🔄 人员变动中心</a>
+                            </li>
+                        </ul>
+
+                        <div id="box-matrix-view">
+                            <div class="row g-4">
+                                <div class="col-md-3">
+                                    <div class="card p-3 shadow-sm bg-white border rounded">
+                                        <h6 class="fw-bold mb-3 text-secondary"><i class="bi bi-funnel"></i> 校区物理分组</h6>
+                                        <div class="building-group-title">📍 北苑校区 (楼号升序)</div>
+                                        <div class="d-flex flex-column gap-2" id="building-list-north"></div>
+                                        <div class="building-group-title">📍 南苑校区 (楼号升序)</div>
+                                        <div class="d-flex flex-column gap-2" id="building-list-south"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-9">
+                                    <div class="card p-4 shadow-sm bg-white border rounded">
+                                        <div class="d-flex justify-content-between align-items-center mb-4">
+                                            <h5 class="fw-bold text-dark m-0"><i
+                                                    class="bi bi-grid-3x3-gap-fill text-primary"></i> <span
+                                                    id="currentViewTitle">全校宿舍房间</span> 实时可视大盘</h5>
+                                            <span class="badge bg-light text-secondary border">红色: 已满员 | 绿色: 有空床</span>
+                                        </div>
+                                        <div class="row row-cols-1 row-cols-md-3 g-3" id="roomMatrixContainer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="box-member-view" style="display: none;">
+                            <div class="row g-4">
+                                <div class="col-md-7">
+                                    <div class="p-4 rounded shadow-sm bg-white border">
+                                        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-plus-fill"></i>
+                                            后勤学生入住档案登记</h5>
+                                        <form onsubmit="handleCheckInStudent(event)">
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label small fw-bold text-secondary">注册学号
+                                                        (UID主键)</label>
+                                                    <input type="text" name="student_id" class="form-control"
+                                                        placeholder="请输入学生学号" required>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small fw-bold text-secondary">学生姓名</label>
+                                                    <input type="text" name="name" class="form-control"
+                                                        placeholder="请输入真实姓名" required>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small fw-bold text-secondary">分配性别</label>
+                                                    <select name="gender" class="form-select" required>
+                                                        <option value="男">男</option>
+                                                        <option value="女">女</option>
+                                                    </select>
+                                                </div>
+                                                <div class="row g-2 mb-3">
+                                                    <div class="col-6">
+                                                        <label
+                                                            class="form-label small fw-bold text-secondary">选择入住楼宇</label>
+                                                        <select id="checkinBuildingSelect" class="form-select"
+                                                            onchange="loadCheckinRoomsByBuilding(this.value)" required>
+                                                            <option value="">-- 请选择楼宇 --</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <label
+                                                            class="form-label small fw-bold text-secondary">分配具体房间</label>
+                                                        <select id="checkinRoomSelect" name="room_id"
+                                                            class="form-select" disabled required>
+                                                            <option value="">-- 请先选择楼宇 --</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <label class="form-label small fw-bold text-secondary">联系电话</label>
+                                                    <input type="text" name="phone" class="form-control"
+                                                        placeholder="学生常用联系手机号">
+                                                </div>
+                                            </div>
+                                            <button type="submit"
+                                                class="btn btn-primary w-100 fw-bold mt-4 py-2 shadow-sm">核验并办理入住登记</button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <div class="p-4 rounded shadow-sm bg-white border border-danger h-100">
+                                        <h5 class="fw-bold text-danger mb-3"><i class="bi bi-person-x-fill"></i>
+                                            毕业生离校退宿注销</h5>
+                                        <p class="text-muted small">注销后系统将物理移出其学籍凭证并释放床位，数据底座会自动联动执行人数校准触发器。</p>
+                                        <div class="my-4">
+                                            <label class="form-label small fw-bold text-secondary">安全注销学号</label>
+                                            <input type="text" id="checkoutStuIdInput"
+                                                class="form-control border-danger" placeholder="输入待注销学号...">
+                                        </div>
+                                        <button onclick="handleCheckoutStudent()"
+                                            class="btn btn-danger w-100 fw-bold py-2 shadow-sm">确认注销释放床位空间</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="pane-warning-content" class="w-100" style="display: none;">
+                    <div class="table-container shadow-sm bg-white border rounded p-4">
+                        <h5 class="fw-bold text-danger mb-4"><i class="bi bi-exclamation-triangle-fill"></i>
+                            空间资产设备寿命全周期健康度预警看板</h5>
+                        <div id="warningContainer" class="row row-cols-1 row-cols-md-2 g-3"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ticketDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow border-0" style="border-radius: 14px;">
+                <div class="modal-header text-white px-4 py-3"
+                    style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-top-left-radius: 14px; border-top-right-radius: 14px;">
+                    <h5 class="modal-title fw-bold" id="ticketDetailTitle">📋 工单深度全景视图</h5>
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="ticketDetailBody"></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+
+</html>

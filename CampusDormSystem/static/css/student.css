@@ -1,0 +1,110 @@
+body { 
+    background-color: #f4f6f9; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+}
+.navbar-student { 
+    background-color: #212529; 
+    padding: 15px 0; 
+}
+.dashboard-card { 
+    background: #ffffff; 
+    border-radius: 12px; 
+    padding: 26px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+}
+.ticket-card {
+    background: #ffffff; 
+    border-radius: 10px; 
+    padding: 20px; 
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); 
+    border-left: 5px solid #6c757d; 
+    transition: all 0.2s;
+}
+.ticket-card:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+}
+.status-pending { border-left-color: #ffc107; }
+.status-process { border-left-color: #0d6efd; }
+.status-success { border-left-color: #198754; }
+.form-select, .form-control { border-radius: 8px; 
+    padding: 10px; border: 1px solid #ced4da;}
+
+/* 🌟 分页组件美化 */
+.pagination .page-link {
+    color: #212529;
+    border: none;
+    margin: 0 3px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.pagination .page-item.active .page-link {
+    background-color: #0d6efd;
+    color: white;
+}
+.pagination .page-link:hover {
+    background-color: #e9ecef;
+}
+/* ========================================================= */
+/* ⭐ 互动式动态打分星星专用样式                            */
+/* ========================================================= */
+.star-rating-group {
+    display: inline-flex;
+    flex-direction: row;
+    gap: 4px;
+}
+
+.star-item {
+    font-size: 22px;
+    color: #cbd5e1; /* 默认未选中的空心星颜色（浅灰） */
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.1s ease;
+    user-select: none;
+}
+
+/* 鼠标悬停或者被激活选中时的金黄色实体状态 */
+.star-item.hover,
+.star-item.active {
+    color: #fbbf24; /* 璀璨的金黄色 */
+}
+
+.star-item:active {
+    transform: scale(1.2); /* 点击时微微一震的Q弹反馈 */
+}
+
+/* ========================================================= */
+/* 📦 核心修复：锚定右侧工单大盘容器高度（杜绝换页时大小乱跳）*/
+/* ========================================================= */
+/* ========================================================= */
+/* 📦 终极锁定：右侧进行中/已完工工单容器局部纵向滚动条      */
+/* ========================================================= */
+#activeTicketList, 
+#completedTicketList {
+    /* 固定整个列表区域的最大高度，大约能完美放下 2.5 条卡片 */
+    max-height: 480px !important; 
+    
+    /* 核心：当工单数量超出高度时，内部自动长出滚动条，不撑大外部容器 */
+    overflow-y: auto !important;
+    
+    /* 顺手加上内边距和流式排版，防止卡片贴边挤压 */
+    padding-right: 6px !important; 
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* 🌟 可选的视觉加分项：美化一下容器右侧的滚动条，让它变成现代扁平化极简风格 */
+#activeTicketList::-webkit-scrollbar,
+#completedTicketList::-webkit-scrollbar {
+    width: 6px; /* 细致的 6 像素宽 */
+}
+#activeTicketList::-webkit-scrollbar-thumb,
+#completedTicketList::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1; /* 柔和的浅灰滚动条滑块 */
+    border-radius: 4px;
+}
+#activeTicketList::-webkit-scrollbar-track,
+#completedTicketList::-webkit-scrollbar-track {
+    background: transparent; /* 轨道保持全透明，不破坏卡片白底 */
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后勤维修工程师综合工作台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/worker.css">
+    <link rel="stylesheet" href="/static/css/password_manager.css">
+</head>
+
+<body>
+    <div class="sidebar-worker">
+        <div class="worker-profile">
+            <div class="avatar-box" id="avatarName">工</div>
+            <div class="worker-info">
+                <h5 id="workerTitle">工程师加载中...</h5>
+                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 small"
+                    id="workerStatusBadge">状态：在册</span>
+            </div>
+        </div>
+
+        <div class="p-3 mb-4 rounded-3 text-center"
+            style="background: #f8fafc; border: 1px solid #e2e8f0;">
+            <div class="row m-0">
+                <div class="col-6 p-0 border-end border-secondary border-opacity-10">
+                    <small class="text-muted d-block" style="font-size: 11px;">⭐ 我的均分</small>
+                    <strong class="fs-4 text-warning" id="kpiAvgRating">0.0</strong><span class="small text-muted"
+                        style="font-size: 10px;">分</span>
+                </div>
+                <div class="col-6 p-0">
+                    <small class="text-muted d-block" style="font-size: 11px;">✅ 累计完工</small>
+                    <strong class="fs-4 text-info" id="kpiTotalCompleted">0</strong><span class="small text-muted"
+                        style="font-size: 10px;">单</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-menu-box flex-grow-1">
+            <button class="nav-menu-btn active" id="menu-active-tasks">🔧 正在处理中的工单</button>
+            <button class="nav-menu-btn" id="menu-history-tasks">📚 历史完工回执回溯</button>
+        </div>
+
+        <div class="mt-auto pt-3 border-top border-light">
+            <a href="/login" class="btn btn-outline-danger btn-sm w-100 fw-bold py-2 border-0"
+                style="background: rgba(239,68,68,0.06);">安全退出系统</a>
+        </div>
+    </div>
+
+    <div class="main-content-worker">
+
+        <div class="worker-pane active" id="pane-active-tasks">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold text-dark mb-0">🔧 实时指派现场抢修任务单</h4>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2"
+                    id="activeCountBadge">未结单: 0 件</span>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 g-4" id="activeTasksListContainer">
+            </div>
+        </div>
+
+        <div class="worker-pane" id="pane-history-tasks">
+            <h4 class="fw-bold text-dark mb-4">📚 我的历史完工回执及学生绩效反馈</h4>
+            <div class="row row-cols-1 row-cols-md-2 g-4" id="historyTasksListContainer">
+            </div>
+        </div>
+
+    </div>
+
+    <div id="fabContainer" class="fab-container">
+        <div class="fab-main-btn" onclick="toggleFabMenu(event)" title="个人中心">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="#ffffff">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+        </div>
+        <div class="fab-menu-list">
+            <button type="button" class="fab-item-btn" onclick="openInfoModal()">👤 个人信息</button>
+            <button type="button" class="fab-item-btn" onclick="openPasswordModal()">🔑 账户密码管理</button>
+        </div>
+    </div>
+
+    <div id="infoModalOverlay" class="global-custom-overlay" onclick="closeInfoModal()">
+        <div class="global-custom-card" onclick="event.stopPropagation()">
+            <div class="p-4 text-white d-flex justify-content-between align-items-center"
+                style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fs-5">👤</span>
+                    <h5 class="m-0 fw-bold" style="letter-spacing: 0.5px;">个人档案中心</h5>
+                </div>
+                <button type="button" onclick="closeInfoModal()" class="btn-close btn-close-white shadow-none"
+                    style="font-size: 13px;"></button>
+            </div>
+            <div class="p-4">
+                <div class="info-row-item">
+                    <span class="info-label">登录账号 (学工号)</span>
+                    <span id="modalUserId" class="info-value">加载中...</span>
+                </div>
+                <div class="info-row-item">
+                    <span class="info-label">用户真实姓名</span>
+                    <span id="modalUsername" class="info-value">加载中...</span>
+                </div>
+                <div class="info-row-item">
+                    <span class="info-label">系统当前状态</span>
+                    <span class="info-value text-success">● 已加密授信连接</span>
+                </div>
+                <button type="button" onclick="closeInfoModal()"
+                    class="btn btn-secondary w-100 mt-4 fw-bold py-2 rounded-3">关闭预览</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pwdModalOverlay" class="global-custom-overlay" onclick="closePasswordModal()">
+        <div class="global-custom-card" onclick="event.stopPropagation()">
+            <div class="p-4 text-white d-flex justify-content-between align-items-center"
+                style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fs-5">🔑</span>
+                    <h5 class="m-0 fw-bold" style="letter-spacing: 0.5px;">安全密码重置</h5>
+                </div>
+                <button type="button" onclick="closePasswordModal()" class="btn-close btn-close-white shadow-none"
+                    style="font-size: 13px;"></button>
+            </div>
+            <form id="globalChangePwdForm" class="p-4">
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold small text-secondary">当前原密码</label>
+                    <input type="password" name="old_password" class="custom-modal-input" placeholder="请输入旧密码验证身份"
+                        required>
+                </div>
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold small text-secondary">设置新密码</label>
+                    <input type="password" id="newPwdInput" name="new_password" class="custom-modal-input"
+                        placeholder="请输入 6 位以上新密码" required>
+                </div>
+                <div class="mb-4 text-start">
+                    <label class="form-label fw-bold small text-secondary">确认新密码</label>
+                    <input type="password" id="confirmPwdInput" class="custom-modal-input" placeholder="请再次输入新密码"
+                        required>
+                </div>
+                <div class="d-flex gap-3">
+                    <button type="button" onclick="closePasswordModal()"
+                        class="btn btn-light w-50 py-2 border font-weight-bold">取消返回</button>
+                    <button type="submit" class="btn btn-primary w-50 py-2 font-weight-bold"
+                        style="background-color: #0f172a; border: none;">提交保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/password_manager.js"></script>
+    <script src="/static/js/worker.js"></script>
+</body>
+</html>

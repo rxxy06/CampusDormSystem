@@ -1,0 +1,169 @@
+body { 
+    background-color: #f4f6f9; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+}
+.navbar-admin { 
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+    padding: 15px 0; 
+}
+.table-container { 
+    background: white; 
+    border-radius: 12px; 
+    padding: 25px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03); 
+}
+.table th { 
+    font-weight: 600; 
+    color: #495057; 
+    border-bottom: 2px solid #dee2e6; 
+    padding: 12px; 
+}
+
+/* KPI 核心卡片容器 */
+.kpi-card { 
+    padding: 24px 20px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04); 
+    transition: transform 0.2s ease, box-shadow 0.2s ease; 
+    min-height: 125px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+}
+.kpi-card h5 {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.kpi-card h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+.bg-primary-gradient { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
+.bg-success-gradient { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
+.bg-warning-gradient { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); }
+.bg-dark { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important; }
+
+/* 智能指派动作按钮 */
+.btn-ai-assign { background-color: #0d6efd; color: white; border: none; border-radius: 6px; font-weight: 700; padding: 6px 14px; transition: all 0.2s; }
+.btn-ai-assign:hover { background-color: #0b5ed7; box-shadow: 0 0 10px rgba(13, 110, 253, 0.4); }
+
+/* 左右一体化大排版布局 */
+.admin-main-layout { 
+    display: flex; 
+    gap: 24px; 
+    margin-top: 20px; 
+    align-items: flex-start; 
+}
+
+/* 左侧固定菜单导航栏 */
+.admin-left-sidebar { 
+    width: 240px; 
+    background: #ffffff; 
+    border-radius: 14px; 
+    padding: 20px 16px; 
+    box-shadow: 0 4px 16px rgba(0,0,0,0.03); 
+    border: 1px solid #e2e8f0;
+    flex-shrink: 0; 
+    min-height: 520px; 
+}
+.sidebar-title { 
+    font-size: 11px; 
+    font-weight: bold; 
+    color: #94a3b8; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    margin-bottom: 16px; 
+    padding-left: 10px; 
+}
+.menu-item { 
+    width: 100%; 
+    background: transparent; 
+    border: none; 
+    padding: 12px 16px; 
+    text-align: left; 
+    border-radius: 10px; 
+    color: #475569; 
+    font-weight: 600; 
+    font-size: 14px; 
+    margin-bottom: 6px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    transition: all 0.2s ease; 
+    cursor: pointer;
+}
+.menu-item i { font-size: 16px; }
+.menu-item:hover { 
+    background-color: #f8fafc; 
+    color: #1e3c72; 
+}
+.menu-item.active { 
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+    color: #ffffff; 
+    box-shadow: 0 4px 12px rgba(30, 60, 114, 0.15); 
+}
+
+/* 右侧独立锁定等高滑动条容器 */
+.admin-right-content-wrapper {
+    flex: 1;
+    max-height: 580px !important; 
+    overflow-y: auto !important;  
+    padding-right: 4px;           
+}
+
+/* 🏢 核心加固：宿舍矩阵监控区高度完美锚定等高，不随房间少而缩水 */
+#roomMatrixContainer {
+    min-height: 520px !important;
+    max-height: 520px !important;
+    overflow-y: auto !important;
+    padding-right: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start; 
+}
+#roomMatrixContainer::-webkit-scrollbar { width: 5px; }
+#roomMatrixContainer::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+
+.room-box { background: #ffffff; border: 1px solid #e2e8f0 !important; border-radius: 10px; padding: 15px; transition: all 0.2s; min-width: 180px; }
+.room-box:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important; }
+
+/* 宿舍管理内部副菜单按钮 */
+.pane-layout-dorm .nav-link { 
+    color: #4b5563; 
+    font-size: 13px; 
+    padding: 8px 16px; 
+    transition: all 0.15s ease; 
+}
+.pane-layout-dorm .nav-link.active { 
+    background-color: #1e3c72; 
+    color: #ffffff; 
+}
+
+/* 楼宇归类物理分组小标签 */
+.building-group-title { 
+    font-size: 11px; 
+    font-weight: bold; 
+    color: #64748b; 
+    margin-top: 14px; 
+    margin-bottom: 6px; 
+    padding-left: 4px; 
+    letter-spacing: 0.5px; 
+}
+.btn-accordion-item { width: 100%; text-align: left; padding: 10px 14px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 500; color: #334155; margin-bottom: 6px; transition: all 0.15s; }
+.btn-accordion-item:hover { background-color: #f1f5f9; color: #1e3c72; }
+.btn-accordion-item.active { background-color: #0d6efd !important; border-color: #0d6efd !important; color: #ffffff !important; }
+
+/* 资产预警卡片与呼吸灯 */
+.warning-card-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #bb2d3b 100%); color: white;
+    border-radius: 10px; padding: 20px; animation: pulseWarning 2s infinite;
+}
+.warning-card-normal { background: white; border-radius: 10px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid #e9ecef; }
+@keyframes pulseWarning {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 4px 20px rgba(220, 53, 69, 0.4); }
+    100% { transform: scale(1); }
+}

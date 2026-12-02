@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生自主服务中心</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/student.css">
+    <link rel="stylesheet" href="/static/css/password_manager.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-student navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🎓 学生自主报修中心</a>
+            <div class="d-flex align-items-center">
+                <span id="stuName" class="text-white fw-bold me-3"></span>
+                <a href="/login" class="btn btn-sm btn-outline-light fw-bold">退出系统</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-5 mb-4">
+                <div class="dashboard-card">
+                    <h5 class="fw-bold text-primary mb-4">📝 填写新报修申请</h5>
+                    <form id="reportForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">故障类型</label>
+                            <select id="categorySelect" name="category_id" class="form-select" required>
+                                <option value="">正在加载故障类型...</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">报修位置（楼宇）</label>
+                            <select id="buildingSelect" name="building_id" class="form-select" required>
+                                <option value="">正在加载楼宇列表...</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">报修位置（房间号）</label>
+                            <select id="roomSelect" name="room_id" class="form-select" disabled required>
+                                <option value="">请先选择上方楼宇...</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted">故障详细描述</label>
+                            <textarea name="description" class="form-control" rows="4"
+                                placeholder="请详细描述故障现象或补充具体房间位置..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2">确认提交工单</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="bg-white p-4 rounded-3 shadow-sm">
+                    <ul class="nav nav-tabs mb-4" id="studentTicketTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold" id="active-tab" type="button" role="tab"
+                                onclick="
+                                    document.querySelectorAll('#studentTicketTabs .nav-link').forEach(b => b.classList.remove('active'));
+                                    this.classList.add('active');
+                                    document.getElementById('activePanel').classList.add('show', 'active');
+                                    document.getElementById('completedPanel').classList.remove('show', 'active');
+                                ">
+                                跟踪：进行中工单
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="completed-tab" type="button" role="tab"
+                                onclick="
+                                    document.querySelectorAll('#studentTicketTabs .nav-link').forEach(b => b.classList.remove('active'));
+                                    this.classList.add('active');
+                                    document.getElementById('completedPanel').classList.add('show', 'active');
+                                    document.getElementById('activePanel').classList.remove('show', 'active');
+                                ">
+                                查看：已完工历史
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="studentTicketTabsContent">
+                        <div class="tab-pane fade show active" id="activePanel" role="tabpanel"
+                            aria-labelledby="active-tab">
+                            <div id="activeTicketList" class="py-2"></div>
+                        </div>
+                        <div class="tab-pane fade" id="completedPanel" role="tabpanel" aria-labelledby="completed-tab">
+                            <div id="completedTicketList" class="py-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fabContainer" class="fab-container">
+        <div class="fab-main-btn" onclick="toggleFabMenu(event)" title="个人中心">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="#ffffff">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+        </div>
+        <div class="fab-menu-list">
+            <button type="button" class="fab-item-btn" onclick="openInfoModal()">👤 个人信息</button>
+            <button type="button" class="fab-item-btn" onclick="openPasswordModal()">🔑 账户密码管理</button>
+        </div>
+    </div>
+
+    <div id="infoModalOverlay" class="global-custom-overlay" onclick="closeInfoModal()">
+        <div class="global-custom-card" onclick="event.stopPropagation()">
+            <div class="p-4 text-white d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fs-5">👤</span>
+                    <h5 class="m-0 fw-bold" style="letter-spacing: 0.5px;">个人档案中心</h5>
+                </div>
+                <button type="button" onclick="closeInfoModal()" class="btn-close btn-close-white shadow-none" style="font-size: 13px;"></button>
+            </div>
+            <div class="p-4">
+                <div class="info-row-item">
+                    <span class="info-label">登录账号 (学工号)</span>
+                    <span id="modalUserId" class="info-value">加载中...</span>
+                </div>
+                <div class="info-row-item">
+                    <span class="info-label">用户真实姓名</span>
+                    <span id="modalUsername" class="info-value">加载中...</span>
+                </div>
+                <div class="info-row-item">
+                    <span class="info-label">系统当前状态</span>
+                    <span class="info-value text-success">● 已加密授信连接</span>
+                </div>
+                <button type="button" onclick="closeInfoModal()" class="btn btn-secondary w-100 mt-4 fw-bold py-2 rounded-3">关闭预览</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pwdModalOverlay" class="global-custom-overlay" onclick="closePasswordModal()">
+        <div class="global-custom-card" onclick="event.stopPropagation()">
+            <div class="p-4 text-white d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fs-5">🔑</span>
+                    <h5 class="m-0 fw-bold" style="letter-spacing: 0.5px;">安全密码重置</h5>
+                </div>
+                <button type="button" onclick="closePasswordModal()" class="btn-close btn-close-white shadow-none" style="font-size: 13px;"></button>
+            </div>
+            <form id="globalChangePwdForm" class="p-4">
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold small text-secondary">当前原密码</label>
+                    <input type="password" name="old_password" class="custom-modal-input" placeholder="请输入旧密码验证身份" required>
+                </div>
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold small text-secondary">设置新密码</label>
+                    <input type="password" id="newPwdInput" name="new_password" class="custom-modal-input" placeholder="请输入 4 位以上新密码" required>
+                </div>
+                <div class="mb-4 text-start">
+                    <label class="form-label fw-bold small text-secondary">确认新密码</label>
+                    <input type="password" id="confirmPwdInput" class="custom-modal-input" placeholder="请再次输入新密码" required>
+                </div>
+                <div class="d-flex gap-3">
+                    <button type="button" onclick="closePasswordModal()" class="btn btn-light w-50 py-2 border font-weight-bold">取消返回</button>
+                    <button type="submit" class="btn btn-primary w-50 py-2 font-weight-bold" style="background-color: #0f172a; border: none;">提交保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/password_manager.js"></script>
+    <script src="/static/js/student.js"></script>
+</body>
+
+</html>
